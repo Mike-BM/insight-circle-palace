@@ -2,9 +2,9 @@
  * Insight Circle Palace - Christmas season decorations (public pages)
  *
  * - Falling Christmas trees, gifts, Santa hats, bells, candy canes, stars and snowflakes drawn on a layer that never blocks clicks.
- * - A "Merry Christmas" greeting above the footer, and a small floating greeting.
- * - Visitors can pause the snow or close the floating greeting; the choice is remembered.
- * - People who ask their device for reduced motion see the greeting without movement.
+ * - A short "Merry Christmas" banner below the navigation bar. Closing it also stops the
+ *   falling decorations, and the choice is remembered.
+ * - People who ask their device for reduced motion see the banner without movement.
  * - Shows by itself from 1 December to 6 January (visitor's date), then disappears.
  *
  * To remove it early, delete the festive.js <script> line from the pages.
@@ -18,60 +18,26 @@
 
     // Year of the Christmas being celebrated, so early January still counts as last December.
     var season = month === 11 ? now.getFullYear() : now.getFullYear() - 1;
-    var SNOW_KEY = 'icp-festive-snow-off-' + season;
-    var CHIP_KEY = 'icp-festive-greeting-closed-' + season;
+    var CLOSED_KEY = 'icp-festive-banner-off-' + season;
 
     function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
     var CSS = [
         '.icp-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9000}',
-        '.icp-xmas{position:relative;overflow:hidden;text-align:center;padding:56px 20px 44px;background:linear-gradient(180deg,#0b3b2a,#07271c);color:#fff;border-top:1px solid rgba(255,255,255,.08)}',
-        '.icp-xmas h2{margin:12px 0 8px;font-size:clamp(28px,6vw,44px);font-weight:800;line-height:1.15;color:#ffd978}',
-        '.icp-xmas p{margin:0 auto;max-width:560px;font-size:15px;line-height:1.6;color:#eaf5ef}',
-        '.icp-xmas .icp-from{margin-top:14px;font-size:13px;font-weight:700;color:#ffd978}',
-        '.icp-xmas>svg{display:block;margin:0 auto}',
-        /* the cookie notice sits in the same corner, so the greeting waits until it is answered */
-        'body:has(#insight-cookie-banner) .icp-chip{display:none}',
-        '.icp-lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 10px;border-top:2px solid rgba(255,255,255,.25)}',
-        '.icp-lights i{width:9px;height:14px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:2px;background:currentColor;box-shadow:0 0 10px 2px currentColor;animation:icp-glow 1.8s ease-in-out infinite}',
-        '.icp-lights i:nth-child(4n+1){color:#ff5a5f}.icp-lights i:nth-child(4n+2){color:#ffd166}.icp-lights i:nth-child(4n+3){color:#4cc9f0}.icp-lights i:nth-child(4n){color:#80ed99}',
-        '.icp-lights i:nth-child(odd){animation-delay:.9s}',
-        '@keyframes icp-glow{0%,100%{opacity:1}50%{opacity:.35}}',
-        '.icp-chip{position:fixed;left:16px;bottom:66px;z-index:9001;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 96px);padding:6px 6px 6px 14px;border-radius:999px;background:#a61e2d;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35)}',
-        '.icp-chip button{display:grid;place-items:center;width:30px;height:30px;flex:none;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;font-size:15px;line-height:1}',
-        '.icp-chip button:hover{background:rgba(255,255,255,.32)}',
-        '.icp-chip button:focus-visible{outline:2px solid #ffd978;outline-offset:2px}',
-        '@media (prefers-reduced-motion:reduce){.icp-lights i{animation:none}}',
-        '@media print{.icp-snow,.icp-chip,.icp-xmas{display:none!important}}'
+        /* z-index sits under the navigation bar (50) so an open phone menu covers the banner */
+        '.icp-banner{position:fixed;left:0;right:0;z-index:45;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:38px;padding:5px 44px 5px 12px;background:#a61e2d;border-bottom:1px solid #ffd978;color:#fff;font-size:13px;font-weight:700;line-height:1.35;text-align:center}',
+        '.icp-banner button{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;font-size:13px;line-height:1}',
+        '.icp-banner button:hover{background:rgba(255,255,255,.32)}',
+        '.icp-banner button:focus-visible{outline:2px solid #ffd978;outline-offset:2px}',
+        '@media print{.icp-snow,.icp-banner{display:none!important}}'
     ].join('');
-
-    var TREE = '<svg viewBox="0 0 96 104" width="86" height="94" aria-hidden="true">' +
-        '<path d="M48 14 70 42H58l20 26H62l22 24H12l22-24H18l20-26H26z" fill="#2f9e62"/>' +
-        '<rect x="42" y="92" width="12" height="11" rx="2" fill="#8a5a35"/>' +
-        '<path d="m48 1 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ffd166"/>' +
-        '<g fill="#ff5a5f"><circle cx="40" cy="46" r="4"/><circle cx="62" cy="62" r="4"/><circle cx="30" cy="80" r="4"/></g>' +
-        '<g fill="#ffd166"><circle cx="56" cy="36" r="3"/><circle cx="36" cy="64" r="3"/><circle cx="66" cy="84" r="3"/></g>' +
-        '<g fill="#4cc9f0"><circle cx="50" cy="76" r="3.5"/><circle cx="49" cy="55" r="3"/></g></svg>';
 
     function el(tag, className, html) {
         var node = document.createElement(tag);
         if (className) node.className = className;
         if (html) node.innerHTML = html;
         return node;
-    }
-
-    function greetingBand() {
-        var lights = new Array(window.innerWidth < 640 ? 13 : 27).join('<i></i>');
-        var band = el('section', 'icp-xmas',
-            '<div class="icp-lights" aria-hidden="true">' + lights + '</div>' + TREE +
-            '<h2>Merry Christmas!</h2>' +
-            '<p>Wishing you and your loved ones joy, peace and a bright, successful New Year.</p>' +
-            '<p class="icp-from">From all of us at Insight Circle Palace</p>');
-        band.setAttribute('aria-label', 'Christmas greeting');
-        var footers = document.querySelectorAll('body footer');
-        var footer = footers[footers.length - 1];
-        if (footer) footer.parentNode.insertBefore(band, footer);
     }
 
     // ---------- falling Christmas decorations ----------
@@ -273,49 +239,66 @@
         };
     }
 
-    // ---------- floating greeting with pause and close ----------
-    function chip(effect) {
-        if (read(CHIP_KEY)) return;
-        var box = el('div', 'icp-chip', '<span>&#127876; Merry Christmas!</span>');
-        if (effect) {
-            var pause = el('button');
-            pause.type = 'button';
-            var label = function () {
-                var off = read(SNOW_KEY) === '1';
-                pause.innerHTML = off ? '&#10052;' : '&#10074;&#10074;';
-                pause.title = off ? 'Start the decorations' : 'Pause the decorations';
-                pause.setAttribute('aria-label', pause.title);
-            };
-            pause.addEventListener('click', function () {
-                var turnOff = read(SNOW_KEY) !== '1';
-                write(SNOW_KEY, turnOff ? '1' : '0');
-                if (turnOff) effect.stop(); else effect.start();
-                label();
-            });
-            label();
-            box.appendChild(pause);
-        }
+    // ---------- short greeting banner ----------
+    function banner(effect) {
+        var box = el('div', 'icp-banner', '<span>&#127876; ICP wishes you a Merry Christmas!</span>');
+        box.setAttribute('role', 'region');
+        box.setAttribute('aria-label', 'Christmas greeting');
         var close = el('button', '', '&#10005;');
         close.type = 'button';
-        close.setAttribute('aria-label', 'Close the Christmas greeting and stop the decorations');
         close.title = 'Close and stop the decorations';
-        close.addEventListener('click', function () {
-            write(CHIP_KEY, '1');
-            write(SNOW_KEY, '1');
-            if (effect) effect.stop();
-            box.remove();
-        });
+        close.setAttribute('aria-label', close.title);
         box.appendChild(close);
         document.body.appendChild(box);
+
+        // Move the page down by the banner's height so the banner does not hide content.
+        // A sticky bar takes the space below itself; otherwise the body takes it.
+        var spaced = document.body;
+        var side = 'paddingTop';
+        var navs = document.querySelectorAll('nav, header');
+        for (var n = 0; n < navs.length; n++) {
+            var style = window.getComputedStyle(navs[n]);
+            if (style.position === 'sticky' && parseFloat(style.top) === 0) {
+                spaced = navs[n];
+                side = 'marginBottom';
+                break;
+            }
+        }
+        var before = spaced.style[side];
+        spaced.style[side] = (parseFloat(window.getComputedStyle(spaced)[side]) || 0) + box.offsetHeight + 'px';
+
+        // Sit just under the navigation bar, and under any session or event notice.
+        function place() {
+            var top = 0;
+            var bars = document.querySelectorAll('nav, header, #icp-hover-announcement.active');
+            for (var i = 0; i < bars.length; i++) {
+                var position = window.getComputedStyle(bars[i]).position;
+                var r = bars[i].getBoundingClientRect();
+                if ((position === 'fixed' || position === 'sticky') && r.height && r.top < 160 && r.bottom < 280) {
+                    top = Math.max(top, r.bottom);
+                }
+            }
+            box.style.top = top + 'px';
+        }
+        place();
+        var timer = window.setInterval(place, 500);
+
+        close.addEventListener('click', function () {
+            write(CLOSED_KEY, '1');
+            window.clearInterval(timer);
+            if (effect) effect.stop();
+            box.remove();
+            spaced.style[side] = before;
+        });
     }
 
     function init() {
+        if (read(CLOSED_KEY)) return;
         document.head.appendChild(el('style', '', CSS));
-        greetingBand();
         var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var effect = still ? null : snow();
-        if (effect && read(SNOW_KEY) !== '1') effect.start();
-        chip(effect);
+        if (effect) effect.start();
+        banner(effect);
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

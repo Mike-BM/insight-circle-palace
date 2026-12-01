@@ -191,6 +191,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (sessionStorage.getItem('icp_announcement_dismissed') === 'true') return;
                 const update = data.update;
 
+                // Program announcements are switched off. Session and event notices still show.
+                if (update.type === 'program') return;
+
                 // Remove existing if any
                 const existingBanner = document.getElementById('icp-hover-announcement');
                 const existingPill = document.getElementById('icp-hover-pill-minimized');

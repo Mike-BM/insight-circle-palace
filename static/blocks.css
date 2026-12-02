@@ -1,0 +1,51 @@
+/*
+ * Insight Circle Palace - shared building blocks and spacing (both themes)
+ *
+ * The colours below are dark-theme defaults. standard.css (the light design) redefines
+ * the same variables, and is switched off in dark mode.
+ */
+:root {
+    --icp-ink: #ffffff;
+    --icp-muted: #cbd5e1;
+    --icp-line: rgba(255, 255, 255, .12);
+    --icp-soft: #0a1330;
+    --icp-accent: #d4a345;
+    --icp-card: #101a38;
+    --icp-tile-icon: rgba(212, 163, 69, .14);
+    --icp-tile-icon-ink: #d4a345;
+    --icp-band: #0d1a3a;
+    --icp-btn: #d4a345;
+    --icp-btn-ink: #0b132b;
+}
+
+/* ---------- tighter spacing: less empty space on every page ---------- */
+html body section.py-32, html body section.py-28, html body section.py-24 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+html body section.py-20 { padding-top: 3rem; padding-bottom: 3rem; }
+html body section.py-16 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+html body .mb-20, html body .mb-16 { margin-bottom: 2.25rem; }
+html body .mb-12 { margin-bottom: 1.75rem; }
+html body .pt-40, html body .pt-36 { padding-top: 7rem; }
+html body .pb-24, html body .pb-20 { padding-bottom: 3rem; }
+@media (min-width: 1024px) {
+    html body .lg\:pt-36, html body .lg\:pt-40 { padding-top: 7rem; }
+}
+
+/* ---------- home page blocks ---------- */
+.icp-section { padding: 3rem 0; }
+.icp-section.alt { background: var(--icp-soft) !important; }
+.icp-eyebrow { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--icp-accent) !important; margin-bottom: .5rem; }
+.icp-heading { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.2; font-weight: 800; color: var(--icp-ink) !important; }
+.icp-lead { color: var(--icp-muted) !important; font-size: 1.05rem; line-height: 1.65; }
+.icp-head { max-width: 40rem; margin-bottom: 1.75rem; }
+.icp-tile { display: flex; flex-direction: column; gap: .6rem; height: 100%; box-sizing: border-box; padding: 1.25rem; border: 1px solid var(--icp-line); border-radius: 14px; background: var(--icp-card); text-decoration: none; transition: box-shadow .2s, transform .2s; }
+a.icp-tile:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, .18); transform: translateY(-2px); }
+.icp-tile .icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px; background: var(--icp-tile-icon); color: var(--icp-tile-icon-ink) !important; font-size: 1.05rem; }
+.icp-tile h3 { font-size: 1.05rem; font-weight: 700; color: var(--icp-ink) !important; margin: 0; }
+.icp-tile p { font-size: .925rem; line-height: 1.55; color: var(--icp-muted) !important; flex: 1; margin: 0; }
+.icp-tile .more { font-size: .875rem; font-weight: 700; color: var(--icp-accent) !important; }
+.icp-stat strong { display: block; font-size: 1.6rem; font-weight: 800; color: var(--icp-accent) !important; line-height: 1.1; }
+.icp-stat span { font-size: .75rem; color: var(--icp-muted) !important; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.icp-band { background: var(--icp-band) !important; }
+.icp-band h2 { color: #fff !important; }
+.icp-band p { color: #cbd5e1 !important; }
+.icp-band a.cta, .icp-band a.cta * { background: var(--icp-btn) !important; color: var(--icp-btn-ink) !important; }

@@ -34,7 +34,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/static/light-mode.css">
+    <link rel="stylesheet" href="/static/blocks.css">
     <link rel="stylesheet" href="/static/standard.css">
+    <script src="/static/js/theme-toggle.js"></script>
     <!-- Prevent Auth FOUC -->
     <script>
         try {
@@ -233,7 +235,6 @@
         }
     </style>
 
-    <script src="/static/js/theme-toggle.js"></script>
 </head>
 <body class="bg-navy text-slate-300 antialiased min-h-screen flex flex-col font-sans">
 
@@ -308,31 +309,31 @@
     </div>
 
     <!-- Hero Section -->
-    <section id="home" class="pt-28 pb-14 lg:pt-36 lg:pb-20 bg-white fade-in-section">
+    <section id="home" class="pt-28 pb-8 lg:pt-32 lg:pb-12 bg-navy fade-in-section">
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
             <div>
-                <a href="#insighters-monday" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-600 hover:bg-slate-100" style="text-decoration:none;">
+                <a href="#insighters-monday" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-slate-300" style="text-decoration:none;">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span id="hero-next-session-date">Next session: Monday, 8 PM</span> &rarr;
                 </a>
-                <h1 id="live-hero-text" class="mt-5 text-4xl sm:text-5xl lg:text-[56px] font-extrabold font-display leading-[1.1] text-slate-900">
+                <h1 id="live-hero-text" class="mt-5 text-4xl sm:text-5xl lg:text-[56px] font-extrabold font-display leading-[1.1] text-white">
                     Learn from the <span class="text-gold">leaders you want to become.</span>
                 </h1>
-                <p class="mt-5 text-lg text-slate-600 max-w-xl leading-relaxed">
+                <p class="mt-4 text-lg text-slate-300 max-w-xl leading-relaxed">
                     Join a global network of ambitious professionals building the future through mentorship, practical skills and collaborative ventures.
                 </p>
-                <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                <div class="mt-6 flex flex-col sm:flex-row gap-3">
                     <a href="/static/register.html" class="px-7 py-3.5 bg-gold text-navy font-bold rounded-lg text-center" style="text-decoration:none;">Join the Community</a>
                     <a href="#insighters-monday" class="px-7 py-3.5 border-2 border-white text-white font-bold rounded-lg text-center" style="text-decoration:none;">See Next Monday</a>
                 </div>
-                <div class="mt-10 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-md">
+                <div class="mt-7 pt-6 border-t border-white/10 grid grid-cols-3 gap-4 max-w-md">
                     <div class="icp-stat"><strong id="stat-members" data-target="5000">0</strong><span>Members</span></div>
                     <div class="icp-stat"><strong id="stat-countries" data-target="15">0</strong><span>Countries</span></div>
                     <div class="icp-stat"><strong id="stat-rating" data-target="4.9">0.0</strong><span>Rating</span></div>
                 </div>
             </div>
             <div class="relative">
-                <img src="/static/assets/custom-hero.jpg" alt="Professionals attending an Insight Circle Palace session" class="w-full h-[320px] sm:h-[420px] lg:h-[480px] object-cover rounded-2xl shadow-xl" fetchpriority="high">
+                <img src="/static/assets/custom-hero.jpg" alt="Professionals attending an Insight Circle Palace session" class="w-full h-[260px] sm:h-[340px] lg:h-[400px] object-cover rounded-2xl shadow-xl" fetchpriority="high">
             </div>
         </div>
     </section>
@@ -340,7 +341,7 @@
     <!-- Programs overview -->
     <section id="programs-overview" class="icp-section alt">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="max-w-2xl mb-10">
+            <div class="icp-head">
                 <span class="icp-eyebrow">Programs</span>
                 <h2 class="icp-heading">Practical programs for every stage of your growth</h2>
                 <p class="icp-lead mt-3">Six focused tracks that build real skills, delivered by people who do the work.</p>
@@ -353,14 +354,14 @@
                 <a class="icp-tile" href="/static/leadership.html" style="text-decoration:none;"><span class="icon"><i class="fa-solid fa-users"></i></span><h3>Leadership</h3><p>Emotional intelligence, executive presence and strategic vision for leading teams.</p><span class="more">Learn more &rarr;</span></a>
                 <a class="icp-tile" href="/static/research.html" style="text-decoration:none;"><span class="icon"><i class="fa-solid fa-flask"></i></span><h3>Research &amp; Innovation</h3><p>Impactful research and frontier innovation across critical global sectors.</p><span class="more">Learn more &rarr;</span></a>
             </div>
-            <div class="mt-8"><a href="/static/explore.html#programs" class="font-bold text-slate-900" style="text-decoration:none;">View all programs &rarr;</a></div>
+            <div class="mt-6"><a href="/static/explore.html#programs" class="font-bold text-white" style="text-decoration:none;">View all programs &rarr;</a></div>
         </div>
     </section>
 
     <!-- Insighters Monday Section (Public) -->
-    <section id="insighters-monday" class="icp-section bg-white">
+    <section id="insighters-monday" class="icp-section bg-navy">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="max-w-2xl mb-10">
+            <div class="icp-head">
                 <span class="icp-eyebrow">Weekly sessions</span>
                 <h2 class="icp-heading">Insighters Monday</h2>
                 <p class="icp-lead mt-3">Live sessions with industry leaders, every Monday at 8:00 PM.</p>
@@ -378,7 +379,7 @@
                 <span class="icp-eyebrow">About us</span>
                 <h2 class="icp-heading">A professional network for continuous growth</h2>
                 <p class="icp-lead mt-4">Insight Circle connects ambitious people through mentorship, networking, hackathons, research and collaborative projects.</p>
-                <p class="mt-4 text-slate-600 leading-relaxed">From intimate mentoring sessions to high-energy hackathons, we provide the environment, resources and network to turn ambition into impact.</p>
+                <p class="mt-3 text-slate-300 leading-relaxed">From intimate mentoring sessions to high-energy hackathons, we provide the environment, resources and network to turn ambition into impact.</p>
             </div>
             <div class="grid sm:grid-cols-3 lg:grid-cols-1 gap-4">
                 <div class="icp-tile"><h3>Mentorship</h3><p>Learn directly from experienced leaders.</p></div>

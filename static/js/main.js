@@ -2,11 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
     
     
 
-    // The site uses a single light theme. Clear any saved dark/light choice from earlier versions.
-    try { localStorage.removeItem('theme'); } catch (e) {}
-    document.documentElement.classList.remove('light-mode');
-    window.toggleLightMode = function() {};
-
     // Robust Mobile Menu Toggle
     const mobileToggle = document.getElementById('mobile-toggle');
     const navMenu = document.getElementById('nav-menu');

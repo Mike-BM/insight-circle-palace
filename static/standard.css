@@ -21,6 +21,12 @@
     --icp-primary-hover: #12395f;
     --icp-accent: #946200;
     --icp-gold: #d4a345;
+    --icp-card: #ffffff;
+    --icp-tile-icon: #eef3f9;
+    --icp-tile-icon-ink: #0b2a4a;
+    --icp-band: #0b2a4a;
+    --icp-btn: #ffffff;
+    --icp-btn-ink: #0b2a4a;
 }
 
 html, body {
@@ -33,8 +39,9 @@ body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
 h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; }
 img, video, iframe { filter: none !important; }
 
-/* The theme switch is gone: one theme only. */
-#icp-theme-toggle, .icp-theme-toggle, [onclick*="toggleLightMode"] { display: none !important; }
+/* theme switch button, light look */
+.icp-theme-toggle { border-color: #cbd5e1 !important; background: #ffffff !important; color: var(--icp-ink) !important; }
+.icp-theme-toggle:hover, .icp-theme-toggle:focus-visible { color: var(--icp-accent) !important; border-color: var(--icp-accent) !important; }
 
 /* ---------- backgrounds ---------- */
 .bg-navy,
@@ -183,25 +190,6 @@ hr { border-color: var(--icp-line); }
 .icp-cookie-card #btn-cookie-accept { background: var(--icp-primary) !important; color: #ffffff !important; }
 .icp-cookie-card #btn-cookie-decline { background: #ffffff !important; color: var(--icp-muted) !important; border: 1px solid #cbd5e1 !important; }
 
-/* ---------- home page building blocks ---------- */
-.icp-section { padding: 4.5rem 0; }
-.icp-section.alt { background: var(--icp-soft) !important; }
-.icp-eyebrow { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--icp-accent) !important; margin-bottom: .75rem; }
-.icp-heading { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.2; font-weight: 800; color: var(--icp-ink) !important; }
-.icp-lead { color: var(--icp-muted) !important; font-size: 1.125rem; line-height: 1.7; }
-.icp-tile { display: flex; flex-direction: column; gap: .75rem; padding: 1.5rem; border: 1px solid var(--icp-line); border-radius: 14px; background: #fff; text-decoration: none; transition: box-shadow .2s, transform .2s, border-color .2s; }
-.icp-tile:hover { box-shadow: 0 12px 30px rgba(15, 23, 42, .10); transform: translateY(-2px); border-color: #cbd5e1; }
-.icp-tile .icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: #eef3f9; color: var(--icp-primary) !important; font-size: 1.1rem; }
-.icp-tile h3 { font-size: 1.125rem; font-weight: 700; color: var(--icp-ink) !important; }
-.icp-tile p { font-size: .925rem; line-height: 1.6; color: var(--icp-muted) !important; flex: 1; }
-.icp-tile .more { font-size: .875rem; font-weight: 700; color: var(--icp-primary) !important; }
-.icp-stat strong { display: block; font-size: 1.75rem; font-weight: 800; color: var(--icp-primary) !important; line-height: 1.1; }
-.icp-stat span { font-size: .8rem; color: var(--icp-muted) !important; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
-.icp-band { background: var(--icp-primary) !important; }
-.icp-band h2, .icp-band p { color: #fff !important; }
-.icp-band p { color: #cbd5e1 !important; }
-.icp-band a.cta { background: #fff !important; color: var(--icp-primary) !important; border-color: #fff !important; }
-.icp-band a.cta * { color: var(--icp-primary) !important; }
 
 /* footer buttons keep dark text on their white background */
 footer button.text-white, footer button { color: var(--icp-primary) !important; }

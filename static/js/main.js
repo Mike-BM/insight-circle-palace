@@ -2,22 +2,11 @@ document.addEventListener('DOMContentLoaded', () => {
     
     
 
-    // Persist light mode state
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-        document.documentElement.classList.add('light-mode');
-    }
-    
-    // Expose toggle function globally
-    window.toggleLightMode = function() {
-        document.documentElement.classList.toggle('light-mode');
-        if (document.documentElement.classList.contains('light-mode')) {
-            localStorage.setItem('theme', 'light');
-        } else {
-            localStorage.setItem('theme', 'dark');
-        }
-    };
-    
+    // The site uses a single light theme. Clear any saved dark/light choice from earlier versions.
+    try { localStorage.removeItem('theme'); } catch (e) {}
+    document.documentElement.classList.remove('light-mode');
+    window.toggleLightMode = function() {};
+
     // Robust Mobile Menu Toggle
     const mobileToggle = document.getElementById('mobile-toggle');
     const navMenu = document.getElementById('nav-menu');

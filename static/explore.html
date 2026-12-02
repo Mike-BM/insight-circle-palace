@@ -115,13 +115,8 @@
       }
     </style>
 
-    <!-- Light Mode Script (Prevent FOUC) -->
-    <script>
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.add('light-mode');
-        }
-    </script>
     <link rel="stylesheet" href="/static/light-mode.css">
+    <link rel="stylesheet" href="/static/standard.css">
     <!-- Prevent Auth FOUC -->
     <script>
         try {
@@ -603,7 +598,6 @@
     <script src="/static/js/tracker.js"></script>
 
     <script src="/static/js/cookie-consent.js"></script>
-    <script src="/static/js/festive.js" defer></script>
 </body>
 </html>
 

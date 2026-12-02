@@ -43,13 +43,8 @@
         .choice-item.selected { border-color: #D4A345; background-color: rgba(212,163,69,0.1); }
     </style>
 
-    <!-- Light Mode Script (Prevent FOUC) -->
-    <script>
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.add('light-mode');
-        }
-    </script>
     <link rel="stylesheet" href="/static/light-mode.css">
+    <link rel="stylesheet" href="/static/standard.css">
     <!-- Prevent Auth FOUC -->
     <script>
         try {
@@ -252,6 +247,5 @@
     </script>
     <!-- WhatsApp Floating Widget -->
     <script src="/static/js/whatsapp-widget.js" async></script>
-    <script src="/static/js/festive.js" defer></script>
 </body>
 </html>

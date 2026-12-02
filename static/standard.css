@@ -207,3 +207,9 @@ hr { border-color: var(--icp-line); }
 footer button.text-white, footer button { color: var(--icp-primary) !important; }
 .navbar a.bg-gold, .navbar a.bg-gold *, #mobile-menu-drawer a.bg-gold { color: #ffffff !important; }
 nav a.bg-gold, nav a.bg-gold *, header a.bg-gold, a#nav-join-btn { color: #ffffff !important; }
+
+/* alignment: session card fills the same width as the sections above and below */
+#homepage-event-container > * { width: 100%; max-width: none; margin-left: 0; margin-right: 0; }
+#homepage-event-container h1, #homepage-event-container h2, #homepage-event-container h3 { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+.icp-tile { height: 100%; }
+#homepage-event-container a[class*="px-"] { white-space: nowrap; width: auto; }

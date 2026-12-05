@@ -19,7 +19,7 @@ from app.ratelimit import limiter
 from app.routers import (admin, analytics, applications, assignments, auth, certificates, payments,
                          quizzes,
                          certification, events, feedback, memberships, monday_sessions, programs, recordings,
-                         seasons, merchandise, mpesa, stripe)
+                         seasons, merchandise, mpesa, stripe, paystack)
 
 
 @asynccontextmanager
@@ -385,6 +385,7 @@ app.include_router(merchandise.admin_merchandise_router)
 app.include_router(mpesa.router)
 app.include_router(mpesa.admin_mpesa_router)
 app.include_router(stripe.router)
+app.include_router(paystack.router)
 
 
 # Mount static files

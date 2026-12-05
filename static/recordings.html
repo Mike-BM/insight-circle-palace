@@ -54,6 +54,77 @@
             }
         }
 
+        async function handlePaystackMembershipCheckout() {
+            const errBox = document.getElementById('stripeFormError');
+            const checkoutBtn = document.getElementById('stripeCheckoutBtn');
+            if (errBox) errBox.classList.add('hidden');
+
+            if (!currentUser) {
+                window.location.href = '/static/login.html?next=/recordings';
+                return;
+            }
+
+            if (checkoutBtn) {
+                checkoutBtn.disabled = true;
+                checkoutBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> Opening secure checkout...`;
+            }
+
+            try {
+                const res = await fetch('/api/payments/paystack/checkout/membership', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ callback_url: `${window.location.origin}/static/recordings.html?payment=paystack` })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.detail || "Unable to start checkout.");
+                }
+                if (data.already_active) {
+                    await checkMembershipStatus();
+                    throw new Error(data.message || "Your membership is already active.");
+                }
+                if (data.checkout_url) {
+                    window.location.href = data.checkout_url;
+                } else {
+                    throw new Error("No checkout page was returned. Please try again.");
+                }
+            } catch (err) {
+                if (errBox) {
+                    errBox.textContent = err.message || "Failed to start checkout. Please try again.";
+                    errBox.classList.remove('hidden');
+                }
+                if (checkoutBtn) {
+                    checkoutBtn.disabled = false;
+                    checkoutBtn.innerHTML = `<i class="fa-solid fa-lock"></i> <span>Pay KES 250 with Card or M-Pesa</span>`;
+                }
+            }
+        }
+
+        async function checkPaystackReturn(params) {
+            const reference = params.get('reference') || params.get('trxref');
+            window.history.replaceState({}, document.title, window.location.pathname);
+            if (!reference) return;
+            try {
+                // Paystack can take a few seconds to confirm, so try a few times.
+                for (let attempt = 0; attempt < 5; attempt++) {
+                    const res = await fetch(`/api/payments/paystack/verify/${encodeURIComponent(reference)}`);
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                        await checkMembershipStatus();
+                        await loadRecordings();
+                        openMembershipModal();
+                        showStkSuccessState("Payment Confirmed!", "Welcome to Insight Circle Palace! Your membership is now active and all recordings are unlocked.");
+                        return;
+                    }
+                    if (data.status !== 'unpaid') break;
+                    await new Promise(r => setTimeout(r, 2500));
+                }
+            } catch (e) {
+                console.error("Failed to verify payment", e);
+            }
+        }
+
         async function handleStripeMembershipCheckout() {
             const errBox = document.getElementById('stripeFormError');
             const checkoutBtn = document.getElementById('stripeCheckoutBtn');
@@ -104,6 +175,10 @@
 
         async function checkStripeReturn() {
             const params = new URLSearchParams(window.location.search);
+            if (params.get('payment') === 'paystack') {
+                await checkPaystackReturn(params);
+                return;
+            }
             const isPaymentSuccess = params.get('payment') === 'success';
             const sessionId = params.get('session_id');
 
@@ -519,8 +594,8 @@
                         <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-xs text-slate-300 flex items-start gap-3">
                             <i class="fa-solid fa-globe text-gold text-lg mt-0.5 flex-shrink-0"></i>
                             <div class="leading-relaxed">
-                                <p class="font-semibold text-white">International & Card Checkout</p>
-                                <p class="text-slate-400 text-[11px] mt-0.5">Pay securely with any Credit Card, Debit Card, Apple Pay, or Google Pay via Stripe ($2.50 USD).</p>
+                                <p class="font-semibold text-white">Card &amp; M-Pesa Checkout</p>
+                                <p class="text-slate-400 text-[11px] mt-0.5">Pay securely with a Visa or Mastercard card, or with M-Pesa, on the Paystack payment page (KES 250). The money goes straight to Insight Circle Palace.</p>
                             </div>
                         </div>
 
@@ -535,14 +610,14 @@
 
                         <div id="stripeFormError" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/20 p-3 rounded-xl"></div>
 
-                        <button type="button" id="stripeCheckoutBtn" onclick="handleStripeMembershipCheckout()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:brightness-110 active:scale-[0.99] text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
+                        <button type="button" id="stripeCheckoutBtn" onclick="handlePaystackMembershipCheckout()" class="w-full py-3.5 rounded-xl bg-gold text-navy hover:brightness-110 active:scale-[0.99] font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
                             <i class="fa-solid fa-lock"></i>
-                            <span>Pay $2.50 USD with Card</span>
+                            <span>Pay KES 250 with Card or M-Pesa</span>
                         </button>
 
                         <div class="text-center text-[11px] text-slate-500 flex items-center justify-center gap-1.5 pt-1">
                             <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-                            <span>256-bit SSL encrypted secure checkout via Stripe</span>
+                            <span>Secure encrypted checkout by Paystack</span>
                         </div>
                     </div>
 

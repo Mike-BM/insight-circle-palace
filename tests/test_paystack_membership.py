@@ -75,13 +75,18 @@ async def test_verify_activates_only_when_paystack_confirms(db_session, monkeypa
     async def paid(path):
         return {"data": {"status": "success", "amount": 25000, "currency": "KES", "channel": "mobile_money"}}
     monkeypatch.setattr(ps, "_api_get", paid)
+    sent = []
+    import app.services.email as email_mod
+    monkeypatch.setattr(email_mod, "send_email", lambda to, subject, html_content: sent.append((to, subject)))
     res = await ps.verify_and_fulfill(ref, db_session)
     assert res["success"] is True
     mem = (await db_session.execute(select(Membership).where(Membership.user_id == user.id))).scalars().first()
     assert mem.status == "active" and mem.currency == "KES"
 
+    assert len(sent) == 2 and sent[0][0] == user.email  # member receipt + admin notice
     again = await ps.verify_and_fulfill(ref, db_session)
     assert again["success"] is True and again.get("already_fulfilled")
+    assert len(sent) == 2  # no duplicate emails on repeat verification
 
 
 @pytest.mark.asyncio

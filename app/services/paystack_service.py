@@ -10,7 +10,9 @@ Safety rules (same spirit as the Stripe service):
   * Fulfilment is idempotent, so the redirect and the webhook can both run safely.
   * In production a missing secret key fails loudly; simulation is for dev and CI only.
 """
+import asyncio
 import hashlib
+import html
 import hmac
 import json
 import logging
@@ -42,6 +44,39 @@ def get_secret_key() -> str:
 
 def is_configured() -> bool:
     return bool(get_secret_key())
+
+
+async def _send_payment_emails(user: User, reference: str, amount: float) -> None:
+    """Receipt for the member and a notice for the admin. Never lets an email problem
+    break the payment: the membership is already active by the time this runs."""
+    try:
+        from app.services.email import send_email, wrap_email_layout
+
+        base = get_base_url()
+        name = html.escape(user.full_name or "Member")
+        ref = html.escape(reference)
+        member_html = wrap_email_layout(
+            "Payment received",
+            f"<p>Hi {name},</p>"
+            f"<p>Thank you. We have received your payment of <strong>KES {amount:,.0f}</strong> "
+            "and your Insight Circle Palace membership is now <strong>active</strong>.</p>"
+            f"<p>Payment reference: <strong>{ref}</strong></p>"
+            f'<p><a href="{base}/static/recordings.html">Watch the session recordings</a></p>'
+            "<p>If you have any question about this payment, just reply to this email.</p>",
+            base,
+        )
+        await asyncio.to_thread(send_email, user.email, "Your membership is active - payment received", member_html)
+
+        admin_to = os.getenv("ADMIN_EMAIL", "Insightcirclepalace@gmail.com")
+        admin_html = wrap_email_layout(
+            "New membership payment",
+            f"<p><strong>{name}</strong> ({html.escape(user.email)}) paid "
+            f"<strong>KES {amount:,.0f}</strong> through Paystack.</p><p>Reference: {ref}</p>",
+            base,
+        )
+        await asyncio.to_thread(send_email, admin_to, f"New membership payment: {user.full_name or user.email}", admin_html)
+    except Exception as e:
+        logger.error(f"Could not send payment emails for {reference}: {e}")
 
 
 def get_base_url() -> str:
@@ -255,4 +290,6 @@ async def verify_and_fulfill(reference: str, db: AsyncSession) -> Dict[str, Any]
     tx.status = "completed"
     tx.updated_at = now
     await db.commit()
+    if user:
+        await _send_payment_emails(user, ref, float(tx.amount or 0))
     return {"success": True, "status": "completed", "message": "Payment verified. Membership activated."}

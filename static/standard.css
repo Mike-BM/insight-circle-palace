@@ -58,7 +58,7 @@ img, video, iframe { filter: none !important; }
 /* cards and panels */
 .bg-slate-900, .bg-slate-800, .bg-slate-700,
 [class*="bg-slate-900/"], [class*="bg-slate-800/"], [class*="bg-slate-700/"],
-.bg-white\/5, .bg-white\/10, [class*="bg-black/"] {
+.bg-white\/5, .bg-white\/10 {
     background-color: #ffffff !important;
     border-color: var(--icp-line) !important;
 }
@@ -201,3 +201,25 @@ nav a.bg-gold, nav a.bg-gold *, header a.bg-gold, a#nav-join-btn { color: #fffff
 #homepage-event-container h1, #homepage-event-container h2, #homepage-event-container h3 { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
 .icp-tile { height: 100%; }
 #homepage-event-container a[class*="px-"] { white-space: nowrap; width: auto; }
+
+/* ---------- dark overlays and image banners must stay dark, never turn white ---------- */
+[class*="bg-black/"] { background-color: rgba(15, 23, 42, .72) !important; }
+.fixed[class*="bg-black/"] { background-color: rgba(15, 23, 42, .55) !important; }
+.inset-0[class*="bg-black/"]:not(.fixed) { background-color: rgba(15, 23, 42, .12) !important; }
+.absolute[class*="bg-black/"]:not(.inset-0), .absolute[class*="bg-black/"]:not(.inset-0) * { color: #ffffff !important; }
+.absolute[class*="bg-black/"]:not(.inset-0) .text-gold, .absolute[class*="bg-black/"]:not(.inset-0) [class*="text-gold"] { color: #f0c96a !important; }
+/* recording banner when a session has no thumbnail picture */
+.icp-thumb { background: linear-gradient(135deg, #0b2a4a, #14335a) !important; color: #f0c96a !important; }
+.icp-thumb i { color: #f0c96a !important; }
+.icp-thumb span { color: #cbd5e1 !important; }
+/* loading placeholders stay visible on light pages */
+.animate-pulse [class*="bg-slate-"] { background-color: #e2e8f0 !important; }
+/* lighter text shades used on coloured badges: darken them so they read on light pages */
+.text-amber-300, .text-amber-200, .text-yellow-300, .text-yellow-400 { color: #92400e !important; }
+.text-emerald-300, .text-emerald-200, .text-green-300, .text-green-400 { color: #047857 !important; }
+.text-blue-300, .text-indigo-300, .text-indigo-400, .text-sky-300, .text-sky-400 { color: #1d4ed8 !important; }
+.text-purple-300, .text-violet-300, .text-violet-400, .text-fuchsia-400 { color: #7e22ce !important; }
+.text-orange-300, .text-orange-400 { color: #c2410c !important; }
+.text-cyan-300, .text-cyan-400 { color: #0e7490 !important; }
+.text-pink-300 { color: #be185d !important; }
+.text-red-200 { color: #b91c1c !important; }

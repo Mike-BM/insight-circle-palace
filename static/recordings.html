@@ -984,7 +984,7 @@
 
                 const thumbHtml = r.thumbnail_url ?
                     `<img src="${r.thumbnail_url}" alt="${r.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">` :
-                    `<div class="w-full h-full bg-gradient-to-br from-slate-900 via-[#0B132B] to-[#14213d] flex flex-col items-center justify-center text-gold/40 group-hover:text-gold transition-colors">
+                    `<div class="icp-thumb w-full h-full bg-gradient-to-br from-slate-900 via-[#0B132B] to-[#14213d] flex flex-col items-center justify-center text-gold/40 group-hover:text-gold transition-colors">
                         <i class="fa-solid fa-circle-play text-5xl mb-2"></i>
                         <span class="text-xs uppercase tracking-widest font-bold text-slate-500">Insight Circle Palace</span>
                      </div>`;
@@ -1553,5 +1553,6 @@
         }
     </script>
 
+    <script src="/static/js/festive.js" defer></script>
 </body>
 </html>

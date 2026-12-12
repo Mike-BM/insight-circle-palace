@@ -27,11 +27,22 @@
         '.icp-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9000}',
         /* z-index sits under the navigation bar (50) so an open phone menu covers the banner */
         '.icp-banner{position:fixed;left:0;right:0;z-index:45;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:38px;padding:5px 44px 5px 12px;background:#a61e2d;border-bottom:1px solid #ffd978;color:#fff;font-size:13px;font-weight:700;line-height:1.35;text-align:center}',
+        '.icp-banner .icp-tree{flex:none;width:24px;height:28px;margin:0 8px;display:block}',
+        '.icp-banner span{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap}',
         '.icp-banner button{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;font-size:13px;line-height:1}',
         '.icp-banner button:hover{background:rgba(255,255,255,.32)}',
         '.icp-banner button:focus-visible{outline:2px solid #ffd978;outline-offset:2px}',
         '@media print{.icp-snow,.icp-banner{display:none!important}}'
     ].join('');
+
+    // A small decorated Christmas tree, drawn as an inline picture so it looks the same on every device.
+    var TREE = '<svg class="icp-tree" viewBox="0 0 24 28" aria-hidden="true" focusable="false">' +
+        '<polygon points="12,3 18,12 15,12 20,19 16.5,19 22,25 2,25 7.5,19 4,19 9,12 6,12" fill="#2f9e62" stroke="#1f7a49" stroke-width=".6" stroke-linejoin="round"/>' +
+        '<rect x="10" y="25" width="4" height="3" fill="#8a5a35"/>' +
+        '<path d="M12 .4l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 2.6l2.1-.3z" fill="#ffd978"/>' +
+        '<circle cx="9.5" cy="16" r="1.3" fill="#ff5a5f"/><circle cx="14.5" cy="21" r="1.3" fill="#ffd978"/>' +
+        '<circle cx="11" cy="21.5" r="1.1" fill="#4cc9f0"/><circle cx="14" cy="14.5" r="1.1" fill="#ffd978"/>' +
+        '</svg>';
 
     function el(tag, className, html) {
         var node = document.createElement(tag);
@@ -241,7 +252,7 @@
 
     // ---------- short greeting banner ----------
     function banner(effect) {
-        var box = el('div', 'icp-banner', '<span>&#127876; ICP wishes you a Merry Christmas!</span>');
+        var box = el('div', 'icp-banner', '<span>' + TREE + 'ICP wishes you a Merry Christmas!' + TREE + '</span>');
         box.setAttribute('role', 'region');
         box.setAttribute('aria-label', 'Christmas greeting');
         var close = el('button', '', '&#10005;');
